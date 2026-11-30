@@ -77,12 +77,13 @@
     gsap.set(abaixo, Object.assign({ autoAlpha: 0 }, de));
     ST.batch(abaixo, {
       start: "top 90%", once: true,
-      onEnter: function (lote) { gsap.to(lote, { autoAlpha: 1, x: 0, y: 0, scale: 1, rotation: 0, duration: .9, ease: "expo.out", stagger: .08, overwrite: true }); }
+      onEnter: function (lote) { gsap.to(lote, { autoAlpha: 1, x: 0, y: 0, scale: 1, rotation: 0, rotationX: 0, rotationY: 0, duration: .9, ease: "expo.out", stagger: .08, overwrite: true }); }
     });
   }
   revelar(".vantagens li", { y: 30 });
   revelar(".pres-cab, .achador, .pres-mascote", { y: 40 });
-  revelar(".passos li", { y: 40, rotation: -2 });
+  /* passos "viram" em 3D como cartas sobre a mesa */
+  revelar(".passos li", { y: 30, rotationX: -80, transformPerspective: 900, transformOrigin: "50% 0%" });
   revelar(".bloco", { y: 40 });
   revelar(".rod-grid > *, .rod-pag, .rod-verso", { y: 30 });
 
@@ -93,8 +94,8 @@
       if (!cards.length) return;
       var fora = bloco.getBoundingClientRect().top > window.innerHeight * .9;
       if (!primeira || !fora) { gsap.fromTo(cards, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: .6, ease: "power3.out", stagger: .04, overwrite: true }); return; }
-      gsap.set(cards, { autoAlpha: 0, x: 60 });
-      ST.create({ trigger: bloco, start: "top 88%", once: true, onEnter: function () { gsap.to(cards, { autoAlpha: 1, x: 0, duration: .9, ease: "expo.out", stagger: .06 }); } });
+      gsap.set(cards, { autoAlpha: 0, x: 60, rotationY: -35, transformPerspective: 900, transformOrigin: "0% 50%" });
+      ST.create({ trigger: bloco, start: "top 88%", once: true, onEnter: function () { gsap.to(cards, { autoAlpha: 1, x: 0, rotationY: 0, duration: 1, ease: "expo.out", stagger: .06 }); } });
     });
   }
   animarVitrine(true);
@@ -161,7 +162,12 @@
   var letreiro = document.querySelector(".rod-letreiro");
   if (Split && letreiro) {
     var sl = Split.create(letreiro, { type: "chars", charsClass: "letra" });
-    gsap.from(sl.chars, { yPercent: 90, autoAlpha: 0, stagger: .08, ease: "power2.out", scrollTrigger: { trigger: letreiro, start: "top bottom", end: "bottom 92%", scrub: 1 } });
+    /* as letras levantam em 3D, como se estivessem deitadas no chão */
+    gsap.from(sl.chars, { rotationX: -95, yPercent: 40, autoAlpha: 0, transformOrigin: "50% 100%", stagger: .08, ease: "power2.out", scrollTrigger: { trigger: letreiro, start: "top bottom", end: "bottom 95%", scrub: 1 } });
+    if (mouse) {
+      var lx = gsap.quickTo(letreiro, "rotationY", { duration: .8, ease: "power3.out" }), ly = gsap.quickTo(letreiro, "rotationX", { duration: .8, ease: "power3.out" });
+      letreiro.parentNode.addEventListener("pointermove", function (e) { var r = letreiro.getBoundingClientRect(); lx(((e.clientX - r.left) / r.width - .5) * 24); ly(((e.clientY - r.top) / r.height - .5) * -18); });
+    }
   }
 
   /* ---------- topo some ao descer e volta ao subir ---------- */
@@ -184,6 +190,26 @@
       b.addEventListener("pointerleave", function () { px(0); py(0); });
     });
   }
+
+  /* ---------- cartões de produto inclinam em 3D seguindo o mouse ---------- */
+  if (mouse) {
+    var atual = null;
+    var soltar = function (c) { if (c) gsap.to(c, { rotationX: 0, rotationY: 0, z: 0, duration: .6, ease: "power3.out" }); };
+    document.addEventListener("pointermove", function (e) {
+      var c = e.target.closest ? e.target.closest(".produto") : null;
+      if (c !== atual) { soltar(atual); atual = c; }
+      if (!c) return;
+      var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      gsap.to(c, { rotationY: x * 12, rotationX: y * -10, z: 20, transformPerspective: 800, duration: .4, ease: "power2.out", overwrite: "auto" });
+      c.style.setProperty("--gx", ((x + .5) * 100).toFixed(0) + "%"); c.style.setProperty("--gy", ((y + .5) * 100).toFixed(0) + "%");
+    }, { passive: true });
+  }
+
+  /* ---------- menu do topo marca a seção em que a pessoa está ---------- */
+  $$(".topo nav a[href^='#']").forEach(function (a) {
+    var alvo = document.querySelector(a.getAttribute("href")); if (!alvo) return;
+    ST.create({ trigger: alvo, start: "top 45%", end: "bottom 45%", onToggle: function (st) { a.classList.toggle("ativo", st.isActive); } });
+  });
 
   /* ---------- cursor com rótulo (só com mouse) ---------- */
   if (mouse) {
@@ -214,11 +240,29 @@
     if ((navigator.deviceMemory || 4) < 4 || (navigator.hardwareConcurrency || 4) < 4) return false;
     try { var t = document.createElement("canvas"); return !!(t.getContext("webgl2") || t.getContext("webgl")); } catch (e) { return false; }
   }
+  var modulo3D = null;
+  function pegar3D() { if (!modulo3D) modulo3D = import("/js/cena3d.min.js"); return modulo3D; }
+  /* caixa de presente 3D: carrega quando o achador se aproxima da tela */
+  var caixa3D = document.getElementById("pres-3d"), presente3D = null, abrirDepois = false;
+  if (caixa3D && !economia) {
+    ST.create({ trigger: "#presentes", start: "top 160%", once: true, onEnter: function () {
+      if (!podeTer3D()) { caixa3D.classList.add("sem3d"); return; }
+      pegar3D().then(function (m) {
+        presente3D = m.iniciarPresente(caixa3D, { leve: window.matchMedia("(max-width: 820px)").matches });
+        if (!presente3D) caixa3D.classList.add("sem3d"); else if (abrirDepois) presente3D.abrir();
+      }).catch(function () { caixa3D.classList.add("sem3d"); });
+    } });
+    document.addEventListener("ideal:presente", function (e) {
+      if (!e.detail || !e.detail.achou) return;
+      if (presente3D) presente3D.abrir(); else abrirDepois = true;
+    });
+  } else if (caixa3D) caixa3D.classList.add("sem3d");
+
   function carregar3D() {
     var alvo = document.querySelector(".abertura");
     if (!alvo || economia || !podeTer3D()) return;
     var leve = window.matchMedia("(max-width: 820px)").matches || (navigator.deviceMemory || 8) < 8;
-    import("/js/cena3d.min.js").then(function (m) { m.iniciar(alvo, { leve: leve, logo: "/fotos/logo-branco.png" }); }).catch(function () {});
+    pegar3D().then(function (m) { m.iniciar(alvo, { leve: leve, logo: "/fotos/logo-branco.png" }); }).catch(function () {});
   }
   var depois = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(carregar3D, { timeout: 2500 }); };
   if (document.readyState === "complete") depois(); else window.addEventListener("load", depois);

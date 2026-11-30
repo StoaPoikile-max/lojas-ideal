@@ -8,7 +8,8 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Group, Mesh, Color, MathUtils,
   TorusGeometry, IcosahedronGeometry, SphereGeometry, CapsuleGeometry, CylinderGeometry, TorusKnotGeometry,
   MeshPhysicalMaterial, MeshStandardMaterial, HemisphereLight, DirectionalLight, PMREMGenerator,
-  CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping
+  CanvasTexture, SRGBColorSpace, ACESFilmicToneMapping,
+  BoxGeometry, InstancedMesh, Object3D, Vector3
 } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
 
@@ -174,4 +175,112 @@ export function iniciar(alvo, opcoes) {
   posicionar(); ligar();
   requestAnimationFrame(function () { tela.classList.add("pronta"); });
   return { parar: function () { desligar(); io.disconnect(); ro.disconnect(); window.removeEventListener("pointermove", mover); limpar(cena); renderer.dispose(); tela.remove(); } };
+}
+
+/*
+  Caixa de presente 3D do "Achador de presentes".
+  Fica girando devagar; quando o achador mostra resultados, a tampa pula e sai confete.
+*/
+export function iniciarPresente(alvo, opcoes) {
+  opcoes = opcoes || {};
+  var leve = !!opcoes.leve;
+  var renderer;
+  try { renderer = new WebGLRenderer({ antialias: true, alpha: true, powerPreference: "low-power" }); } catch (e) { return null; }
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, leve ? 1.5 : 2));
+  renderer.outputColorSpace = SRGBColorSpace;
+  renderer.toneMapping = ACESFilmicToneMapping;
+  var tela = renderer.domElement; tela.setAttribute("aria-hidden", "true");
+  alvo.appendChild(tela);
+
+  var cena = new Scene();
+  var camera = new PerspectiveCamera(32, 1, 0.1, 40);
+  camera.position.set(0, 2.1, 6.4); camera.lookAt(0, 0.35, 0);
+  var pmrem = new PMREMGenerator(renderer);
+  cena.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture; pmrem.dispose();
+  cena.add(new HemisphereLight(0xfff1dc, 0x8a2a08, 1.2));
+  var luz = new DirectionalLight(0xffffff, 2.4); luz.position.set(3, 6, 5); cena.add(luz);
+
+  var caixaMat = new MeshPhysicalMaterial({ color: new Color("#F26A1B"), roughness: .32, clearcoat: 1, clearcoatRoughness: .15, sheen: .5, sheenColor: new Color("#FFE7A8") });
+  var tampaMat = new MeshPhysicalMaterial({ color: new Color("#E4380F"), roughness: .3, clearcoat: 1, clearcoatRoughness: .12 });
+  var fitaMat = new MeshPhysicalMaterial({ color: new Color("#FFC23D"), roughness: .18, metalness: .55, clearcoat: 1 });
+
+  var presente = new Group(); cena.add(presente);
+  var corpo = new Mesh(new BoxGeometry(1.6, 1.15, 1.6), caixaMat); corpo.position.y = .575; presente.add(corpo);
+  var f1 = new Mesh(new BoxGeometry(.3, 1.17, 1.62), fitaMat); f1.position.y = .575; presente.add(f1);
+  var f2 = new Mesh(new BoxGeometry(1.62, 1.17, .3), fitaMat); f2.position.y = .575; presente.add(f2);
+
+  var tampa = new Group(); tampa.position.y = 1.15 + .15; presente.add(tampa);
+  tampa.add(new Mesh(new BoxGeometry(1.76, .3, 1.76), tampaMat));
+  var t1 = new Mesh(new BoxGeometry(.32, .32, 1.78), fitaMat); tampa.add(t1);
+  var t2 = new Mesh(new BoxGeometry(1.78, .32, .32), fitaMat); tampa.add(t2);
+  var laco = new Group(); laco.position.y = .3; tampa.add(laco);
+  [-1, 1].forEach(function (lado) {
+    var a = new Mesh(new TorusGeometry(.26, .085, 16, 40), fitaMat);
+    a.position.set(lado * .26, .12, 0); a.rotation.set(0, lado * .5, lado * .55); laco.add(a);
+  });
+  laco.add(new Mesh(new SphereGeometry(.13, 24, 16), fitaMat));
+
+  /* confete */
+  var N = leve ? 40 : 70;
+  var confete = new InstancedMesh(new BoxGeometry(.07, .12, .015), new MeshStandardMaterial({ roughness: .5, metalness: .2 }), N);
+  var CORES = ["#FFB21E", "#F26A1B", "#D93A7C", "#17A058", "#FFFFFF", "#FFE7A8"];
+  var aux = new Object3D(), cor = new Color(), parts = [];
+  for (var i = 0; i < N; i++) {
+    confete.setColorAt(i, cor.set(CORES[i % CORES.length]));
+    parts.push({ p: new Vector3(0, -50, 0), v: new Vector3(), r: new Vector3(Math.random() * 6, Math.random() * 6, 0), vivo: 0 });
+    aux.position.set(0, -50, 0); aux.updateMatrix(); confete.setMatrixAt(i, aux.matrix);
+  }
+  confete.frustumCulled = false; cena.add(confete);
+
+  var abrindo = 0, alturaTampa = 0, giroTampa = 0;
+  function abrir() {
+    if (abrindo > 0) return;
+    abrindo = 1.6;
+    parts.forEach(function (q) {
+      var ang = Math.random() * Math.PI * 2, f = 1.4 + Math.random() * 2.2;
+      q.p.set((Math.random() - .5) * .6, 1.3, (Math.random() - .5) * .6);
+      q.v.set(Math.cos(ang) * f * .55, 3.6 + Math.random() * 3, Math.sin(ang) * f * .55);
+      q.vivo = 2.4;
+    });
+  }
+
+  function tamanho() { var w = alvo.clientWidth || 1, h = alvo.clientHeight || 1; renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix(); }
+  var mx = 0, my = 0;
+  window.addEventListener("pointermove", function (e) { mx = e.clientX / window.innerWidth - .5; my = e.clientY / window.innerHeight - .5; }, { passive: true });
+
+  var rodando = false, visivel = true, quadro = 0, antes = performance.now(), t = 0;
+  function desenhar(agora) {
+    if (!rodando) return;
+    quadro = requestAnimationFrame(desenhar);
+    var dt = Math.min(.05, (agora - antes) / 1000); antes = agora; t += dt;
+    presente.rotation.y += dt * .5 + mx * dt * .8;
+    presente.rotation.x = my * .2;
+    presente.position.y = Math.sin(t * 1.6) * .06;
+    if (abrindo > 0) {
+      abrindo -= dt;
+      var k = 1.6 - abrindo;
+      alturaTampa = k < .35 ? (k / .35) * 1.1 : Math.max(0, 1.1 - (k - .35) * 1.0);
+      giroTampa = k < 1.2 ? Math.sin(k / 1.2 * Math.PI) * .7 : 0;
+    } else { alturaTampa *= .85; giroTampa *= .85; }
+    tampa.position.y = 1.3 + alturaTampa; tampa.rotation.z = giroTampa * .5; tampa.rotation.x = -giroTampa * .35;
+    var algum = false;
+    parts.forEach(function (q, i) {
+      if (q.vivo > 0) {
+        algum = true; q.vivo -= dt; q.v.y -= 9.8 * dt; q.v.multiplyScalar(.985); q.p.addScaledVector(q.v, dt);
+        q.r.x += dt * 9; q.r.y += dt * 7;
+        aux.position.copy(q.p); aux.rotation.set(q.r.x, q.r.y, 0); aux.scale.setScalar(q.vivo > .4 ? 1 : q.vivo / .4);
+      } else { aux.position.set(0, -50, 0); aux.scale.setScalar(0); }
+      aux.updateMatrix(); confete.setMatrixAt(i, aux.matrix);
+    });
+    confete.instanceMatrix.needsUpdate = true;
+    renderer.render(cena, camera);
+  }
+  function ligar() { if (rodando || !visivel || document.hidden) return; rodando = true; antes = performance.now(); quadro = requestAnimationFrame(desenhar); }
+  function desligar() { rodando = false; cancelAnimationFrame(quadro); }
+  new IntersectionObserver(function (es) { visivel = es[0].isIntersecting; visivel ? ligar() : desligar(); }).observe(alvo);
+  document.addEventListener("visibilitychange", function () { document.hidden ? desligar() : ligar(); });
+  new ResizeObserver(tamanho).observe(alvo);
+  tela.addEventListener("webglcontextlost", function (e) { e.preventDefault(); desligar(); alvo.classList.add("sem3d"); });
+  tamanho(); ligar();
+  return { abrir: abrir };
 }
