@@ -82,3 +82,15 @@ Fotos: use imagens em pé (proporção 4:5), com até 300 KB cada.
 - Não controla estoque. Se uma peça acabar, tire o tamanho da lista em `loja.js`.
 - Não tem painel de pedidos: o histórico fica no Mercado Pago e no WhatsApp.
 - Trocas e devoluções são solicitadas pelo WhatsApp da loja (em compras online, o Código de Defesa do Consumidor dá 7 dias para desistência). Nota fiscal é tratada pela loja.
+
+## Efeitos (rolagem suave, animações e 3D)
+
+| Arquivo | O que faz |
+|---|---|
+| `js/efeitos.js` | Liga tudo abaixo. Se der erro, o site continua vendendo, só sem efeitos |
+| `js/vendor/lenis.min.js` | Rolagem suave no computador (no celular fica a rolagem normal do aparelho) |
+| `js/vendor/gsap.min.js`, `ScrollTrigger.min.js`, `SplitText.min.js` | Entrada da abertura palavra por palavra, títulos letra por letra, cartões surgindo ao rolar, parallax e o letreiro "ideal" do rodapé |
+| `js/cena3d.min.js` | Fundo 3D da abertura (Three.js) com formas e moedas da coroa. Só carrega depois da página pronta, em aparelhos com memória e processador suficientes, e não carrega no modo economia de dados |
+| `ferramentas/` | Código-fonte do fundo 3D. Para gerar de novo: `cd ferramentas && npm install && npm run cena` |
+
+As bibliotecas ficam dentro do site (não vêm de outro endereço) porque a proteção do `vercel.json` só deixa rodar scripts do próprio site. Quem ativa "reduzir movimento" no celular ou no computador vê o site sem nenhuma animação.

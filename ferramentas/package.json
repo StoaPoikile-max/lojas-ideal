@@ -1,0 +1,12 @@
+{
+  "name": "lojas-ideal-ferramentas",
+  "private": true,
+  "description": "Só para gerar js/cena3d.min.js. O site não precisa disto para funcionar.",
+  "scripts": {
+    "cena": "esbuild cena3d.src.js --bundle --format=esm --minify --legal-comments=eof --target=es2020 --outfile=../js/cena3d.min.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "three": "0.187.0"
+  }
+}
