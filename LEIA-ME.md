@@ -94,3 +94,11 @@ Fotos: use imagens em pé (proporção 4:5), com até 300 KB cada.
 | `ferramentas/` | Código-fonte do fundo 3D. Para gerar de novo: `cd ferramentas && npm install && npm run cena` |
 
 As bibliotecas ficam dentro do site (não vêm de outro endereço) porque a proteção do `vercel.json` só deixa rodar scripts do próprio site. Quem ativa "reduzir movimento" no celular ou no computador vê o site sem nenhuma animação.
+
+## Novidades da vitrine
+
+- **Coleções:** cada categoria vira um painel grande com três fotos. No computador a seção fica presa e os painéis andam para o lado enquanto a pessoa rola; no celular, desliza com o dedo. As fotos saem dos destaques e da própria categoria.
+- **Achador de presentes:** "para quem", "quanto quer gastar" e "que tipo". Usa o catálogo do `loja.js`, então produto novo já entra sozinho.
+- **Faixa que gira:** frases da loja que aceleram e mudam de lado conforme a rolagem. Para trocar as frases, edite a `giro-faixa` no `index.html` (as duas metades precisam ser iguais).
+- **Painel Conforto (botão de sol no topo):** tema claro, escuro ou automático; texto maior; movimento reduzido; economia de dados. Fica salvo só no aparelho do cliente (`js/conforto.js`).
+- **Privacidade (LGPD):** se um dia preencher `ga4` ou `pixel` no `loja.js`, aparece um aviso com "Permitir" e "Não permitir" do mesmo tamanho, e nada é medido antes da resposta. Sem esses IDs, o painel mostra "Sem rastreadores de anúncio".

@@ -7,7 +7,9 @@
 (function () {
   "use strict";
   var raiz = document.documentElement;
-  var calmo = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var conf = window.IDEAL_CONFORTO || {};
+  var calmo = (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) || conf.movimento === "reduzido";
+  var economia = conf.economia === true;
   if (calmo || !window.gsap || !window.ScrollTrigger) { raiz.classList.add("sem-efeitos"); return; }
 
   var gsap = window.gsap, ST = window.ScrollTrigger, Split = window.SplitText;
@@ -79,7 +81,7 @@
     });
   }
   revelar(".vantagens li", { y: 30 });
-  revelar(".cat", { y: 50, scale: .94 });
+  revelar(".pres-cab, .achador, .pres-mascote", { y: 40 });
   revelar(".passos li", { y: 40, rotation: -2 });
   revelar(".bloco", { y: 40 });
   revelar(".rod-grid > *, .rod-pag, .rod-verso", { y: 30 });
@@ -97,6 +99,59 @@
   }
   animarVitrine(true);
   document.addEventListener("ideal:vitrine", function () { animarVitrine(false); ST.refresh(); });
+
+  /* ---------- coleções: presas na tela, andando para o lado (computador) ---------- */
+  var secCol = document.querySelector(".colecoes"), trilhoCol = document.getElementById("cats"), barraCol = document.getElementById("col-progresso");
+  if (secCol && trilhoCol) {
+    var mm = gsap.matchMedia();
+    mm.add("(min-width: 821px)", function () {
+      secCol.classList.add("efeito-horizontal");
+      var distancia = function () { return Math.max(0, trilhoCol.scrollWidth - window.innerWidth); };
+      var anda = gsap.to(trilhoCol, {
+        x: function () { return -distancia(); }, ease: "none",
+        scrollTrigger: {
+          trigger: secCol, pin: true, scrub: 1, refreshPriority: 1, start: "top top", invalidateOnRefresh: true, anticipatePin: 1,
+          end: function () { return "+=" + distancia(); },
+          onUpdate: function (st) { if (barraCol) barraCol.style.transform = "scaleX(" + Math.max(.08, st.progress) + ")"; }
+        }
+      });
+      /* cada painel inclina e as fotos andam em velocidades diferentes */
+      $$(".painel", trilhoCol).forEach(function (pn) {
+        gsap.fromTo(pn, { rotationY: -12, scale: .92 }, { rotationY: 8, scale: 1, ease: "none", transformPerspective: 1400,
+          scrollTrigger: { trigger: pn, containerAnimation: anda, start: "left right", end: "right left", scrub: true } });
+        $$(".painel-fotos img", pn).forEach(function (im, k) {
+          gsap.fromTo(im, { xPercent: 18 + k * 14 }, { xPercent: -18 - k * 14, ease: "none",
+            scrollTrigger: { trigger: pn, containerAnimation: anda, start: "left right", end: "right left", scrub: true } });
+        });
+      });
+      return function () { secCol.classList.remove("efeito-horizontal"); gsap.set(trilhoCol, { clearProps: "transform" }); };
+    });
+    /* no celular: os painéis deslizam com o dedo e a barrinha acompanha */
+    var janela = secCol.querySelector(".col-janela");
+    if (janela && barraCol) janela.addEventListener("scroll", function () {
+      if (secCol.classList.contains("efeito-horizontal")) return;
+      var m = janela.scrollWidth - janela.clientWidth; barraCol.style.transform = "scaleX(" + Math.max(.08, m ? janela.scrollLeft / m : 0) + ")";
+    }, { passive: true });
+  }
+
+  /* ---------- faixa que gira: acelera, inverte e entorta com a velocidade da rolagem ---------- */
+  var giro = document.getElementById("giro");
+  if (giro) {
+    var voltas = gsap.to(giro, { xPercent: -50, ease: "none", duration: 38, repeat: -1 });
+    var torto = gsap.quickTo(giro, "skewX", { duration: .5, ease: "power3.out" });
+    var dirGiro = 1, ultimo = 0;
+    ST.create({
+      trigger: ".giro-faixa", start: "top bottom", end: "bottom top",
+      onToggle: function (st) { st.isActive ? voltas.play() : voltas.pause(); },
+      onUpdate: function (st) {
+        var v = st.getVelocity(); if (Math.abs(v) > 30) dirGiro = v > 0 ? 1 : -1;
+        var agora = performance.now(); if (agora - ultimo < 60) return; ultimo = agora;
+        gsap.to(voltas, { timeScale: dirGiro * (1 + Math.min(Math.abs(v) / 260, 6)), duration: .3, overwrite: true });
+        gsap.to(voltas, { timeScale: dirGiro, duration: 1.2, delay: .3, overwrite: false });
+        torto(gsap.utils.clamp(-12, 12, v / -160));
+      }
+    });
+  }
 
   /* ---------- parallax ---------- */
   gsap.fromTo(".insta img", { y: -50, rotation: -9 }, { y: 50, rotation: 2, ease: "none", scrollTrigger: { trigger: ".insta", start: "top bottom", end: "bottom top", scrub: true } });
@@ -130,6 +185,24 @@
     });
   }
 
+  /* ---------- cursor com rótulo (só com mouse) ---------- */
+  if (mouse) {
+    var cur = document.createElement("div"); cur.className = "cursor"; cur.setAttribute("aria-hidden", "true"); cur.innerHTML = "<span></span>";
+    document.body.appendChild(cur);
+    var cx = gsap.quickTo(cur, "x", { duration: .35, ease: "power3.out" }), cy = gsap.quickTo(cur, "y", { duration: .35, ease: "power3.out" });
+    var ROTULOS = [[".palco", "Arraste"], [".painel", "Abrir"], [".foto,.carta.ativa,.cat", "Ver"]];
+    window.addEventListener("pointermove", function (e) {
+      cx(e.clientX); cy(e.clientY); cur.classList.add("visivel");
+      var t = e.target && e.target.closest ? e.target : null, txt = "";
+      if (t && !t.closest("input,select,textarea,dialog")) {
+        for (var i = 0; i < ROTULOS.length; i++) { if (t.closest(ROTULOS[i][0])) { txt = ROTULOS[i][1]; if (t.closest(".carta.ativa,.foto")) txt = "Ver"; break; } }
+      }
+      cur.classList.toggle("grande", !!txt); cur.firstChild.textContent = txt;
+      cur.style.display = document.querySelector("dialog[open]") ? "none" : "";
+    }, { passive: true });
+    document.addEventListener("pointerleave", function () { cur.classList.remove("visivel"); });
+  }
+
   /* as fontes mudam a altura dos blocos: recalcula as posições quando chegarem */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { ST.refresh(); });
   window.addEventListener("load", function () { ST.refresh(); });
@@ -143,7 +216,7 @@
   }
   function carregar3D() {
     var alvo = document.querySelector(".abertura");
-    if (!alvo || !podeTer3D()) return;
+    if (!alvo || economia || !podeTer3D()) return;
     var leve = window.matchMedia("(max-width: 820px)").matches || (navigator.deviceMemory || 8) < 8;
     import("/js/cena3d.min.js").then(function (m) { m.iniciar(alvo, { leve: leve, logo: "/fotos/logo-branco.png" }); }).catch(function () {});
   }
