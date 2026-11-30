@@ -606,6 +606,112 @@ html[data-tema="escuro"] .btn-laranja{color:#fff}
 html[data-tema="escuro"] .det-acoes a,html[data-tema="escuro"] .det-acoes button,html[data-tema="escuro"] .prateleira header .ver,html[data-tema="escuro"] .col-dica{color:#FFB21E}
 .marca span{white-space:nowrap}
 @media (max-width:380px){.marca span{font-size:1.05rem}}
+
+/* ============ celular: versão compacta (menos rolagem) ============ */
+section.prateleira{padding:0}
+.ver-mais-card{border:2px dashed var(--laranja);border-radius:var(--raio);background:var(--areia);color:var(--laranja-forte);font-weight:800;font-size:1rem;cursor:pointer;padding:16px;min-height:200px}
+.mais-prateleiras{width:100%;margin-top:4px;white-space:normal;text-align:center}
+@media (max-width:720px){
+  .so-pc{display:none!important}
+  section{padding:34px 0}
+  h2{font-size:1.55rem}
+  main section > .miolo > h2,.cab h2{padding-bottom:10px}
+  /* abertura */
+  .abertura .miolo{padding-top:24px;padding-bottom:58px;gap:18px}
+  .abertura h1{font-size:2rem}
+  .abertura p{font-size:.98rem;margin:12px 0 16px}
+  .selo-topo{margin-bottom:12px}
+  .acoes{flex-wrap:nowrap;gap:8px}
+  .abertura .acoes .btn{flex:1;padding:12px 10px;font-size:.92rem}
+  .abertura .oi{display:none}
+  .palco{height:372px}
+  .carta{width:min(232px,58vw);margin-left:calc(min(232px,58vw) / -2)}
+  .carta .leg span{display:none}
+  .onda{height:40px}
+  /* faixa da loja em uma linha */
+  .faixa-loja{padding:14px 0}
+  .faixa-loja .miolo{grid-template-columns:auto 1fr;gap:12px}
+  .faixa-loja .retrato{width:62px;min-width:62px;height:62px;border-radius:50%;transform:none;border-width:3px}
+  .faixa-loja h2{font-size:1.08rem;margin:6px 0 2px}
+  .faixa-loja p{font-size:.85rem}
+  .faixa-loja .estado{font-size:.78rem;padding:4px 10px}
+  .faixa-loja .btn{grid-column:1/-1;padding:10px}
+  /* vantagens: faixa deslizante */
+  .vantagens{padding:14px 0}
+  .vantagens ul{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:68%;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;padding-bottom:6px;scrollbar-width:none}
+  .vantagens ul::-webkit-scrollbar{display:none}
+  .vantagens li{scroll-snap-align:start;padding:12px}
+  .vantagens svg{width:40px;height:40px;padding:9px}
+  /* coleções */
+  .colecoes{padding:30px 0 14px}
+  .col-cab{margin-bottom:14px}
+  .col-cab p{font-size:.92rem}
+  .painel{width:72vw;height:300px;border-radius:22px}
+  .painel-nome{font-size:2.3rem}
+  .painel-txt{left:18px;right:18px;bottom:16px}
+  .painel-ver{padding:6px 13px;font-size:.88rem}
+  .painel-num{top:14px;left:18px}
+  /* achador: opções em linha deslizante e mascote pequeno */
+  .pres-cab{margin-bottom:14px}
+  .pres-cab p{font-size:.92rem}
+  .selo-natal{margin-bottom:10px}
+  .pres-grid{gap:12px}
+  .achador{padding:14px;gap:12px;border-radius:18px}
+  .pq legend{font-size:1rem;margin-bottom:6px}
+  .pq legend b{width:26px;height:26px;font-size:.85rem}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 4px}
+  .chips::-webkit-scrollbar{display:none}
+  .chips label{flex:none;padding:8px 14px;font-size:.9rem}
+  .pres-mascote{min-height:0;flex-direction:row;align-items:center;gap:10px;padding:0;background:none;order:0}
+  .pres-mascote img{position:static;width:58px;height:58px;flex:none;border-radius:50%;border:3px solid var(--laranja)}
+  .pres-mascote p{font-size:.9rem;padding:10px 13px;box-shadow:0 6px 14px rgba(0,0,0,.12)}
+  #achador-res{margin-top:12px}
+  /* produtos: cartões mais baixos e duas colunas nos filtros */
+  .cab{margin-bottom:12px}
+  .filtros{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 -20px;padding:2px 20px}
+  .filtros::-webkit-scrollbar{display:none}
+  .filtros button{flex:none}
+  .busca{flex-wrap:nowrap;gap:8px}
+  .busca input{min-width:0;padding:10px 14px}
+  .busca select{padding:10px 8px;max-width:38%;font-size:.85rem}
+  .prateleira{margin-bottom:20px}
+  .prateleira > header h3{font-size:1.2rem}
+  .prateleira header .setas{display:none}
+  .trilho,#achador-res .trilho{grid-auto-columns:46vw;gap:10px;padding-bottom:8px}
+  .grade{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  .produto .pub{display:none}
+  .produto .info{padding:10px;gap:6px}
+  .produto h3{font-size:.88rem;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .produto .preco{font-size:1.08rem}
+  .produto .preco small{font-size:.72rem}
+  .linha-compra{gap:6px}
+  .linha-compra select{padding:7px 2px;font-size:.85rem}
+  .linha-compra button{padding:8px 6px;font-size:.84rem}
+  .giro-faixa{padding:14px 0}
+  /* como comprar: passos deslizantes */
+  .passos{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:74%;overflow-x:auto;scroll-snap-type:x mandatory;gap:10px;margin-top:14px;padding-bottom:6px;scrollbar-width:none}
+  .passos::-webkit-scrollbar{display:none}
+  .passos li{scroll-snap-align:start;padding:14px}
+  .passos li::before{width:36px;height:36px;font-size:1.05rem;margin-bottom:6px}
+  .passos p{font-size:.88rem}
+  /* Instagram em uma linha */
+  .insta .miolo{grid-template-columns:84px 1fr;gap:16px;padding-top:22px;padding-bottom:22px}
+  .insta img{width:84px;height:96px;border-width:3px;border-radius:16px}
+  .insta h2{font-size:1.25rem}
+  .insta .btn{margin-top:10px;padding:10px 16px;font-size:.9rem}
+  /* onde fica */
+  .loja-grid{gap:12px;margin-top:14px}
+  .bloco{padding:16px;gap:8px}
+  .bloco .acoes .btn{flex:1;padding:11px 8px;font-size:.88rem}
+  .horas td{padding:5px 0}
+  /* rodapé */
+  footer.rodape{padding-top:30px}
+  .rod-grid{gap:20px}
+  .rodape ul{grid-template-columns:1fr 1fr;gap:8px 14px}
+  .rod-pag{margin-top:20px;padding-top:16px}
+  .rod-verso{margin-top:22px;padding-top:24px;font-size:1.15rem}
+  .rod-letreiro{font-size:30vw;margin-top:18px}
+}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -664,7 +770,7 @@ html[data-tema="escuro"] .det-acoes a,html[data-tema="escuro"] .det-acoes button
       <div>
         <span class="estado" id="estado">Loja física em Pojuca</span>
         <h2>Te espero na Ideal!</h2>
-        <p>Rua J.J. Seabra, 112 – Centro, Pojuca. Segunda a sexta das 8h às 18h30, sábado das 8h às 14h.</p>
+        <p>Rua J.J. Seabra, 112 – Centro, Pojuca.<span class="so-pc"> Segunda a sexta das 8h às 18h30, sábado das 8h às 14h.</span></p>
       </div>
       <a class="btn btn-laranja" id="link-mapa" target="_blank" rel="noopener">Como chegar</a>
     </div>
@@ -757,7 +863,7 @@ html[data-tema="escuro"] .det-acoes a,html[data-tema="escuro"] .det-acoes button
       <img src="fotos/mascote.jpg" alt="Mascote da Lojas Ideal">
       <div>
         <h2>Tem novidade todo dia no nosso Instagram.</h2>
-        <p>Chegada de peças, looks montados e promoções aparecem primeiro por lá. Segue a gente para não perder.</p>
+        <p class="so-pc">Chegada de peças, looks montados e promoções aparecem primeiro por lá. Segue a gente para não perder.</p>
         <a class="btn btn-escuro" href="https://www.instagram.com/lojasideall/" target="_blank" rel="noopener">Seguir @lojasideall</a>
       </div>
     </div>
@@ -770,7 +876,7 @@ html[data-tema="escuro"] .det-acoes a,html[data-tema="escuro"] .det-acoes button
         <div class="bloco">
           <h3>Endereço</h3>
           <p>Rua J.J. Seabra, 112 – Centro<br>Pojuca – BA, CEP 48120-000</p>
-          <p>No centro comercial de Pojuca.</p>
+          <p class="so-pc">No centro comercial de Pojuca.</p>
           <div class="acoes">
             <a class="btn btn-escuro" id="link-mapa2" target="_blank" rel="noopener">Abrir no mapa</a>
             <a class="btn btn-verde" data-zap="Olá, Lojas Ideal! Como faço para chegar na loja?" target="_blank" rel="noopener">Pedir a localização</a>
@@ -801,7 +907,7 @@ html[data-tema="escuro"] .det-acoes a,html[data-tema="escuro"] .det-acoes button
           <a data-zap="Olá, Lojas Ideal! Vim pelo site." target="_blank" rel="noopener">WhatsApp</a>
         </div>
       </div>
-      <nav aria-label="Categorias">
+      <nav aria-label="Categorias" class="so-pc">
         <h3>Categorias</h3>
         <ul id="rod-cats"></ul>
       </nav>
@@ -816,7 +922,7 @@ html[data-tema="escuro"] .det-acoes a,html[data-tema="escuro"] .det-acoes button
           <li><a href="privacidade.html">Política de privacidade</a></li>
         </ul>
       </nav>
-      <div>
+      <div class="so-pc">
         <h3>Venha nos visitar</h3>
         <ul>
           <li>Rua J.J. Seabra, 112 – Centro<br>Pojuca – BA, 48120-000</li>

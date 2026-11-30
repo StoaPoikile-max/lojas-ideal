@@ -172,19 +172,23 @@
       return;
     }
     if(filtro==="Todos"){
-      v.innerHTML = categorias.map(function(c,k){
+      /* no celular mostra 3 prateleiras e um botão para o resto, para a página não ficar comprida */
+      var celular=window.matchMedia && window.matchMedia("(max-width: 720px)").matches;
+      var mostrar=celular && !todasPrateleiras ? categorias.slice(0,3) : categorias;
+      v.innerHTML = mostrar.map(function(c,k){
         var itens=PRODUTOS.filter(function(p){return p.categoria===c;});
         return '<section class="prateleira" aria-label="'+esc(c)+'"><header><h3>'+esc(c)+'</h3><span>'+itens.length+(itens.length===1?" produto":" produtos")+'</span>'+
           '<button type="button" class="ver" data-cat="'+esc(c)+'">Ver todos</button>'+
           '<div class="setas"><button type="button" data-rolar="-1" data-k="'+k+'" aria-label="Voltar em '+esc(c)+'">‹</button><button type="button" data-rolar="1" data-k="'+k+'" aria-label="Avançar em '+esc(c)+'">›</button></div></header>'+
-          '<div class="trilho" id="trilho-'+k+'">'+ordenar(itens).slice(0,14).map(cartao).join("")+'</div></section>';
-      }).join("");
+          '<div class="trilho" id="trilho-'+k+'">'+ordenar(itens).slice(0,celular?10:14).map(cartao).join("")+
+          (celular&&itens.length>10?'<button type="button" class="ver-mais-card" data-cat="'+esc(c)+'">Ver todos os '+itens.length+' →</button>':'')+'</div></section>';
+      }).join("") + (mostrar.length<categorias.length ? '<button type="button" class="btn btn-escuro mais-prateleiras" id="mais-prateleiras">Ver mais '+(categorias.length-mostrar.length)+' categorias: '+esc(categorias.slice(mostrar.length).join(", "))+'</button>' : "");
       return;
     }
     var lista=PRODUTOS.filter(function(p){ return p.categoria===filtro && (sub==="Todos" || p.sub===sub); });
     v.innerHTML='<div class="grade">'+ordenar(lista).map(cartao).join("")+'</div>';
   }
-  var ordem="";
+  var ordem="", todasPrateleiras=false;
   function ordenar(l){
     l=l.slice();
     if(ordem==="menor") l.sort(function(a,b){return a.preco-b.preco;});
@@ -199,6 +203,7 @@
   $("busca").addEventListener("input",function(){ termo=this.value; desenharVitrine(); });
   function cliqueVitrine(e){
     var b;
+    if(e.target.closest("#mais-prateleiras")){ todasPrateleiras=true; desenharVitrine(); return; }
     if((b=e.target.closest("[data-add]"))){ var id=b.getAttribute("data-add"), lc=b.closest(".linha-compra"), s=lc?lc.querySelector("select"):null; adicionar(id, s?s.value:"Único"); }
     else if((b=e.target.closest("[data-ver]"))){ abrirDetalhe(b.getAttribute("data-ver")); }
     else if((b=e.target.closest("[data-cat]"))){ escolher(b.getAttribute("data-cat")); rolar($("produtos")); }
