@@ -260,8 +260,13 @@
 
   function carregar3D() {
     var alvo = document.querySelector(".abertura");
-    if (!alvo || economia || !podeTer3D()) return;
-    var leve = window.matchMedia("(max-width: 820px)").matches || (navigator.deviceMemory || 8) < 8;
+    if (!alvo || economia) return;
+    var celular = window.matchMedia("(max-width: 820px)").matches;
+    /* degradê animado em WebGL (leve): vale para todos os aparelhos que têm WebGL */
+    if (window.IdealDegrade) { try { window.IdealDegrade.iniciar(alvo, { leve: celular }); } catch (e) {} }
+    /* no celular fica só o degradê: as formas 3D pesam ~570 KB e gastam bateria */
+    if (celular || !podeTer3D()) return;
+    var leve = (navigator.deviceMemory || 8) < 8;
     pegar3D().then(function (m) { m.iniciar(alvo, { leve: leve, logo: "/fotos/logo-branco.png" }); }).catch(function () {});
   }
   var depois = function () { (window.requestIdleCallback || function (f) { setTimeout(f, 300); })(carregar3D, { timeout: 2500 }); };

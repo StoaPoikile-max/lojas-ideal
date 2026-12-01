@@ -451,6 +451,18 @@ html.lenis{scroll-behavior:auto}
 .abertura .miolo{z-index:1}
 .abertura .onda{z-index:2}
 .abertura .anel{z-index:0}
+/* degradê animado em WebGL (js/degrade.js): fica atrás de tudo dentro da abertura */
+.abertura{isolation:isolate}
+.degrade-fundo{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.degrade-fundo.pronta{opacity:1}
+.abertura:has(.degrade-fundo.pronta){animation:none}
+/* brilho que atravessa o botão principal de vez em quando (estilo Cult UI) */
+.abertura .btn-escuro{position:relative;overflow:hidden}
+.abertura .btn-escuro::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.35),transparent);transform:skewX(-18deg);animation:reflexo 5.5s ease-in-out 2.5s infinite;pointer-events:none}
+@keyframes reflexo{0%,70%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.degrade-fundo{display:none}.abertura .btn-escuro::after{display:none}}
+html[data-economia="sim"] .degrade-fundo{display:none}
+html[data-movimento="reduzido"] .abertura .btn-escuro::after{display:none}
 .grifo{--risco:1}
 .grifo::after{transform:scaleX(var(--risco));transform-origin:left center}
 /* palavras e letras separadas pelo SplitText mantêm o degradê do texto */
@@ -1142,6 +1154,7 @@ html:not(.animado) .pres-3d,html[data-economia] .pres-3d{display:none}
 <script src="js/vendor/lenis.min.js"></script>
 <script src="site.js"></script>
 <script src="js/conforto.js"></script>
+<script src="js/degrade.js"></script>
 <script src="js/efeitos.js"></script>
 </body>
 </html>

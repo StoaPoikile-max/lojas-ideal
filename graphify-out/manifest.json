@@ -1,0 +1,146 @@
+{
+  ".github/dependabot.yml": {
+    "mtime": 1796132136.6349716,
+    "seen": 1796132314.506571,
+    "ast_hash": "4334132ba6bcd78670bf574b6b4236f4",
+    "semantic_hash": ""
+  },
+  "api/_seguranca.js": {
+    "mtime": 1796132136.6349716,
+    "seen": 1796132314.5065799,
+    "ast_hash": "448ff0757efa2986f13851dbac466bd1",
+    "semantic_hash": ""
+  },
+  "api/aviso-pagamento.js": {
+    "mtime": 1796132136.6359324,
+    "seen": 1796132314.5065835,
+    "ast_hash": "3e1651cf2895feb054c2e30f83c5a345",
+    "semantic_hash": ""
+  },
+  "api/criar-pagamento.js": {
+    "mtime": 1796132136.6359324,
+    "seen": 1796132314.5065856,
+    "ast_hash": "710f2be37e1733ba920ce129491ed53b",
+    "semantic_hash": ""
+  },
+  "api/feed.js": {
+    "mtime": 1796132136.6359324,
+    "seen": 1796132314.5065868,
+    "ast_hash": "83e5daa6dbaea07c583c4a6be12e3848",
+    "semantic_hash": ""
+  },
+  "api/saude.js": {
+    "mtime": 1796132136.6359324,
+    "seen": 1796132314.506635,
+    "ast_hash": "f34a94a2040fdb9899aec8340cef7c4b",
+    "semantic_hash": ""
+  },
+  "api/situacao-pagamento.js": {
+    "mtime": 1796132136.6359324,
+    "seen": 1796132314.5066373,
+    "ast_hash": "018438a9dae5a2f732b9878532483abe",
+    "semantic_hash": ""
+  },
+  "ferramentas/cena3d.src.js": {
+    "mtime": 1796132136.6359324,
+    "seen": 1796132314.5066388,
+    "ast_hash": "9be26cf1297aad09a7462d713517896b",
+    "semantic_hash": ""
+  },
+  "ferramentas/package.json": {
+    "mtime": 1796132136.6361594,
+    "seen": 1796132314.506641,
+    "ast_hash": "01035fa064cf800cc6c58de69ee44163",
+    "semantic_hash": ""
+  },
+  "js/conforto-inicio.js": {
+    "mtime": 1796132136.6992092,
+    "seen": 1796132314.506642,
+    "ast_hash": "edc5273ee283a58245a8d17d7d258a9c",
+    "semantic_hash": ""
+  },
+  "js/conforto.js": {
+    "mtime": 1796132136.6992092,
+    "seen": 1796132314.506644,
+    "ast_hash": "4920d6422e94cdba24dfe6eb915725cf",
+    "semantic_hash": ""
+  },
+  "js/degrade.js": {
+    "mtime": 1796132284.0832179,
+    "seen": 1796132314.506646,
+    "ast_hash": "fa8440b1071cc4ddc2a8a7f2b527efcf",
+    "semantic_hash": ""
+  },
+  "js/efeitos.js": {
+    "mtime": 1796132235.251215,
+    "seen": 1796132314.506647,
+    "ast_hash": "3c6e779a60b8e9b09018cf702d606e2c",
+    "semantic_hash": ""
+  },
+  "loja.js": {
+    "mtime": 1796132136.703247,
+    "seen": 1796132314.5066485,
+    "ast_hash": "d9907dc685425bfe24ec79a2cf3adc7d",
+    "semantic_hash": ""
+  },
+  "obrigado.js": {
+    "mtime": 1796132136.703247,
+    "seen": 1796132314.50665,
+    "ast_hash": "c2826c17aea98bedc9db3ac3da6cf242",
+    "semantic_hash": ""
+  },
+  "site.js": {
+    "mtime": 1796132136.703247,
+    "seen": 1796132314.5066512,
+    "ast_hash": "d822681a3234e58a1793f0d09971c708",
+    "semantic_hash": ""
+  },
+  "vercel.json": {
+    "mtime": 1796132136.703247,
+    "seen": 1796132314.5066524,
+    "ast_hash": "bfc422aff30534e9fa1695653d1e9f1a",
+    "semantic_hash": ""
+  },
+  "LEIA-ME.md": {
+    "mtime": 1796132136.6349716,
+    "seen": 1796132314.5066538,
+    "ast_hash": "dd6d994d8f4972189d21cb123062b606",
+    "semantic_hash": ""
+  },
+  "SECURITY.md": {
+    "mtime": 1796132136.6349716,
+    "seen": 1796132314.5066552,
+    "ast_hash": "8c30f288e30e48b6005a23af8ba86a28",
+    "semantic_hash": ""
+  },
+  "index.html": {
+    "mtime": 1796132248.3438172,
+    "seen": 1796132314.5066562,
+    "ast_hash": "b6c74c5b57d70de0d38e0a5cb47c353c",
+    "semantic_hash": ""
+  },
+  "obrigado.html": {
+    "mtime": 1796132136.703247,
+    "seen": 1796132314.5066576,
+    "ast_hash": "88d647c5b152172dde885bec84cfec86",
+    "semantic_hash": ""
+  },
+  "privacidade.html": {
+    "mtime": 1796132136.703247,
+    "seen": 1796132314.5066586,
+    "ast_hash": "549e298dd4d37c08b3e64abc48ee5b19",
+    "semantic_hash": ""
+  },
+  "CLAUDE.md": {
+    "mtime": 1796132336.671221,
+    "seen": 1796132346.9698102,
+    "ast_hash": "0232587fd63d0adb8ef3cef3f21b3153",
+    "semantic_hash": ""
+  },
+  "DESIGN.md": {
+    "mtime": 1796132331.9352207,
+    "seen": 1796132346.969813,
+    "ast_hash": "e38ea1707ee94f73b282dc77d1b52fd4",
+    "semantic_hash": ""
+  }
+}

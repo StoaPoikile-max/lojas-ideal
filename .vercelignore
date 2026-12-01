@@ -4,3 +4,7 @@ supabase.sql
 SECURITY.md
 .github
 ferramentas
+graphify-out
+.graphifyignore
+CLAUDE.md
+DESIGN.md
