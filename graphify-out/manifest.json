@@ -114,9 +114,9 @@
     "semantic_hash": ""
   },
   "index.html": {
-    "mtime": 1796132248.3438172,
-    "seen": 1796132314.5066562,
-    "ast_hash": "b6c74c5b57d70de0d38e0a5cb47c353c",
+    "mtime": 1796134932.9714954,
+    "seen": 1796135062.0602937,
+    "ast_hash": "4f41027f9e24e12c14b89f549aca2927",
     "semantic_hash": ""
   },
   "obrigado.html": {
@@ -141,6 +141,24 @@
     "mtime": 1796132331.9352207,
     "seen": 1796132346.969813,
     "ast_hash": "e38ea1707ee94f73b282dc77d1b52fd4",
+    "semantic_hash": ""
+  },
+  "ferramentas/anatomia-build.mjs": {
+    "mtime": 1796135059.6603186,
+    "seen": 1796135062.0600708,
+    "ast_hash": "ef1dd22d12af514179bc47f7432abf30",
+    "semantic_hash": ""
+  },
+  "js/anatomia.js": {
+    "mtime": 1796135028.282657,
+    "seen": 1796135062.0601091,
+    "ast_hash": "61701f40d02a47c8857172f4f206fc72",
+    "semantic_hash": ""
+  },
+  "js/anatomia/figura.html": {
+    "mtime": 1796134974.1083784,
+    "seen": 1796135062.0602949,
+    "ast_hash": "f10d53a24a4bb5c1549db22383c8ebf8",
     "semantic_hash": ""
   }
 }
