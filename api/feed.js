@@ -3,7 +3,7 @@
    Lê os produtos de loja.js, então fica sempre igual ao site. */
 
 const { PRODUTOS } = require("../loja.js");
-const MARCAS = ["Olympikus", "Mizuno", "Under Armour", "Mormaii", "Condor", "Technos", "Bebecê", "Via Marte", "Sua Cia", "Classe", "Rider", "Havaianas", "Ipanema", "Lupo", "HIS", "Carolina Herrera", "La Rive", "Shakira", "Antonio Banderas", "Jacques Bogart", "Linn Young", "iScents"];
+const MARCAS = ["Olympikus", "Mizuno", "Under Armour", "Mormaii", "Condor", "Technos", "Bebecê", "Via Marte", "Sua Cia", "Classe", "Rider", "Havaianas", "Ipanema", "Lupo", "HIS", "Carolina Herrera", "La Rive", "Shakira", "Antonio Banderas", "Jacques Bogart", "Linn Young", "iScents", "Fakini", "Alakazoo"];
 
 module.exports = function (req, res) {
   const base = process.env.SITE_URL || "https://" + req.headers.host;
