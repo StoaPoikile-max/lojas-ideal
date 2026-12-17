@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /obrigado.html
+
+Sitemap: https://lojasideall.com.br/sitemap.xml
