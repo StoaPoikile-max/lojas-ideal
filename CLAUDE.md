@@ -13,5 +13,6 @@ Existe um mapa do projeto feito pelo graphify em `graphify-out/`.
 ## Regras
 - Visual: siga `DESIGN.md`.
 - Catálogo e preços: `loja.js` (o servidor usa o mesmo arquivo para conferir preço — nunca confie no preço vindo do navegador).
+- Depois de mudar produtos ou preços em `loja.js`, rode `node ferramentas/fichas-produto.js` (atualiza as fichas de produto do Google no `index.html`) e faça commit junto.
 - Segurança: nenhuma chave no repositório (só variáveis de ambiente na Vercel). Cabeçalhos em `vercel.json`.
 - Celular primeiro e enxuto.
